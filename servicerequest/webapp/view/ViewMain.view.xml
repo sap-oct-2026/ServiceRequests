@@ -1,0 +1,32 @@
+<mvc:View controllerName="training.fiori.servicerequest.controller.ViewMain"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+        <content>
+            <HBox>
+            
+                <VBox>
+                <!-- Request list -->
+                    <Panel id="requestsPanel">
+                        <List
+                            id="requestList"
+                            items="{/requests}">
+
+                            <StandardListItem
+                                title="{title}"
+                                description="{category}"
+                                info="{status}"
+                            />
+                        </List>
+                    </Panel>
+                </VBox>
+                <VBox>
+                <!--  Title, input fields, action buttons -->
+                
+            
+                </VBox>
+            </HBox>
+        </content>            
+    </Page>
+</mvc:View>
