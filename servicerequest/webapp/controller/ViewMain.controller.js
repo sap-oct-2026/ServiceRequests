@@ -52,6 +52,15 @@ sap.ui.define([
 
         onClosePanel() {
             this.getView().getModel("SRModel").setProperty("/visibility", false);
+        },
+
+        onRequestSelect: function (oEvent) {
+            const oSelectedItem = oEvent.getParameter("listItem");
+            const oContext = oSelectedItem.getBindingContext();
+
+            this.byId("requestDetailsPanel").bindElement({
+                path: oContext.getPath()
+            });
         }
 
 

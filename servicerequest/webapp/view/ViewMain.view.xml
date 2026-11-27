@@ -4,14 +4,17 @@
     xmlns="sap.m">
     <Page id="page" title="{i18n>title}">
         <content>
-            <HBox>
+            <HBox id="workArea">
             
-                <VBox>
+                <VBox id="leftSide">
                 <!-- Request list -->
                     <Panel id="requestsPanel">
                         <List
                             id="requestList"
-                            items="{/requests}">
+                            items="{/requests}"
+                            mode="SingleSelectMaster"
+                            selectionChange=".onRequestSelect">
+                            
 
                             <StandardListItem
                                 title="{title}"
@@ -21,10 +24,26 @@
                         </List>
                     </Panel>
                 </VBox>
-                <VBox>
+                <VBox id="rightSide">
                 <!--  Title, input fields, action buttons -->
-                
-            
+                    <Panel id="detailsPanel">
+                        <VBox id="requestDetailsPanel">
+                            <Title text="Request Details" level="H3"/>
+
+                            <Label text="Title"/>
+                            <Text text="{title}"/>
+
+                            <Label text="Category"/>
+                            <Text text="{category}"/>
+
+                            <Label text="Priority"/>
+                            <Text text="{priority}"/>
+
+                            <Label text="Status"/>
+                            <Text text="{status}"/>
+                        </VBox>
+
+                    </Panel>
                 </VBox>
             </HBox>
         </content>            
