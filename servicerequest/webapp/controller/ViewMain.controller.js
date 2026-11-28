@@ -17,7 +17,7 @@ sap.ui.define([
 
                 const oFirstRequest = ITModel.getProperty("/requests/0");
 
-                MessageToast.show(oFirstRequest.title);
+                //MessageToast.show(oFirstRequest.status);
 
             });
 
@@ -41,7 +41,7 @@ sap.ui.define([
             const context = oEvent.getSource().getBindingContext();
             const user = context.getObject();
 
-            MessageToast.show("Hi " + user.name);
+
 
             // const adressText = `Street: ${user.address.street}, City: ${user.address.city}`;
             // this.byId("textMessage").setText(adressText);
@@ -51,7 +51,9 @@ sap.ui.define([
         },
 
         onClosePanel() {
-            this.getView().getModel("SRModel").setProperty("/visibility", false);
+            this.byId("detailsPanel").setVisible(false);
+            
+            //this.getView().getModel("SRModel").setProperty("/visibility", false);
         },
 
         onRequestSelect: function (oEvent) {
@@ -61,8 +63,15 @@ sap.ui.define([
             this.byId("requestDetailsPanel").bindElement({
                 path: oContext.getPath()
             });
-        }
 
+            //MessageToast.show("Status: " + oContext.getProperty("status"));
+            //console.log(oContext.getProperty("status"));
+
+            this.byId("detailsPanel").setVisible(true);   
+            this.byId("buttonEdit").setEnabled(true);
+            this.byId("buttonDelete").setEnabled(true);
+        }
+        
 
     });
 });

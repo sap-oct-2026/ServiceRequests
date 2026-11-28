@@ -4,8 +4,16 @@
     xmlns="sap.m">
     <Page id="page" title="{i18n>title}">
         <content>
+            <Title id="titleMain" text="Select a ticket to see details" class="sapUiSmallMargin" level="H3" />
+            <HBox id="actionButtons">    
+                <Button id="buttonAdd" text="Add Ticket" press="onÂdd" class="sapUiTinyMargin" type="Accept"/>
+                <Button id="buttonEdit" text="Edit Ticket" press="onEdit" class="sapUiTinyMargin" enabled="false" />
+                <Button id="buttonDelete" text="Delete Ticket" press="onDelete" class="sapUiTinyMargin" enabled="false" type="Reject" />
+                <Button id="buttonCancel" text="Cancel" press="onCancel" class="sapUiTinyMargin"/>
+
+            </HBox>
             <HBox id="workArea">
-            
+
                 <VBox id="leftSide">
                 <!-- Request list -->
                     <Panel id="requestsPanel">
@@ -17,6 +25,7 @@
                             
 
                             <StandardListItem
+                                id="slItem"
                                 title="{title}"
                                 description="{category}"
                                 info="{status}"
@@ -26,21 +35,23 @@
                 </VBox>
                 <VBox id="rightSide">
                 <!--  Title, input fields, action buttons -->
-                    <Panel id="detailsPanel">
+                    <Panel id="detailsPanel" class="sapUiTinyMargin" visible="false">
+                        <Button id="buttonClosePanel" text="X" press="onClosePanel">
+                        </Button>
                         <VBox id="requestDetailsPanel">
                             <Title text="Request Details" level="H3"/>
 
                             <Label text="Title"/>
-                            <Text text="{title}"/>
+                            <Text text="{title}" class="sapUiTinyMargin"/>
 
                             <Label text="Category"/>
-                            <Text text="{category}"/>
+                            <Text text="{category}" class="sapUiTinyMargin"/>
 
                             <Label text="Priority"/>
-                            <Text text="{priority}"/>
+                            <Text text="{priority}" class="sapUiTinyMargin"/>
 
                             <Label text="Status"/>
-                            <Text text="{status}"/>
+                            <Text text="{status}" class="sapUiTinyMargin"/>
                         </VBox>
 
                     </Panel>
