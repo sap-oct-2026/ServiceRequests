@@ -6,7 +6,7 @@
         <content>
             <Title id="titleMain" text="Select a ticket to see details" class="sapUiSmallMargin" level="H3" />
             <HBox id="actionButtons">    
-                <Button id="buttonAdd" text="Add Ticket" press="onÂdd" class="sapUiTinyMargin" type="Accept"/>
+                <Button id="buttonAdd" text="Add Ticket" press="onAdd" class="sapUiTinyMargin" type="Accept"/>
                 <Button id="buttonEdit" text="Edit Ticket" press="onEdit" class="sapUiTinyMargin" enabled="false" />
                 <Button id="buttonDelete" text="Delete Ticket" press="onDelete" class="sapUiTinyMargin" enabled="false" type="Reject" />
                 <Button id="buttonCancel" text="Cancel" press="onCancel" class="sapUiTinyMargin"/>
@@ -34,7 +34,7 @@
                     </Panel>
                 </VBox>
                 <VBox id="rightSide">
-                <!--  Title, input fields, action buttons -->
+                <!--  Title, input fields-->
                     <Panel id="detailsPanel" class="sapUiTinyMargin" visible="false">
                         <Button id="buttonClosePanel" text="X" press="onClosePanel">
                         </Button>
@@ -42,16 +42,16 @@
                             <Title text="Request Details" level="H3"/>
 
                             <Label text="Title"/>
-                            <Text text="{title}" class="sapUiTinyMargin"/>
+                            <Input id="inputTitle" value="{title}" class="sapUiTinyMargin" editable="false" />
 
                             <Label text="Category"/>
-                            <Text text="{category}" class="sapUiTinyMargin"/>
+                            <Input id="inputCategory" value="{category}" class="sapUiTinyMargin" editable="false"/>
 
                             <Label text="Priority"/>
-                            <Text text="{priority}" class="sapUiTinyMargin"/>
+                            <Input id="inputPriority" value="{priority}" class="sapUiTinyMargin" editable="false"/>
 
                             <Label text="Status"/>
-                            <Text text="{status}" class="sapUiTinyMargin"/>
+                            <Input id="inputStatus" value="{status}" class="sapUiTinyMargin" editable="false"/>
                         </VBox>
 
                     </Panel>

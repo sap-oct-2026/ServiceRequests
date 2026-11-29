@@ -56,6 +56,26 @@ sap.ui.define([
             //this.getView().getModel("SRModel").setProperty("/visibility", false);
         },
 
+        onEdit() {
+            this.activateFields();
+        },
+
+        activateFields: function() {
+            MessageToast.show("Activar");
+            this.byId("inputTitle").setProperty("editable", true);
+            this.byId("inputCategory").setProperty("editable", true);
+            this.byId("inputPriority").setProperty("editable", true);
+            this.byId("inputStatus").setProperty("editable", true);
+        },
+
+        deactivateFields: function(){
+
+            this.byId("inputTitle").setProperty("editable", false);
+            this.byId("inputCategory").setProperty("editable", false);
+            this.byId("inputPriority").setProperty("editable", false);
+            this.byId("inputStatus").setProperty("editable", false);
+        },
+
         onRequestSelect: function (oEvent) {
             const oSelectedItem = oEvent.getParameter("listItem");
             const oContext = oSelectedItem.getBindingContext();
@@ -70,6 +90,7 @@ sap.ui.define([
             this.byId("detailsPanel").setVisible(true);   
             this.byId("buttonEdit").setEnabled(true);
             this.byId("buttonDelete").setEnabled(true);
+            this.deactivateFields();
         }
         
 
