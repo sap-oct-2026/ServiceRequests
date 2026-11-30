@@ -58,10 +58,12 @@ sap.ui.define([
 
         onEdit() {
             this.activateFields();
+            MessageToast.show("Edit mode active");
+            checkInputField();
         },
 
         activateFields: function() {
-            MessageToast.show("Activar");
+
             this.byId("inputTitle").setProperty("editable", true);
             this.byId("inputCategory").setProperty("editable", true);
             this.byId("inputPriority").setProperty("editable", true);
@@ -74,6 +76,43 @@ sap.ui.define([
             this.byId("inputCategory").setProperty("editable", false);
             this.byId("inputPriority").setProperty("editable", false);
             this.byId("inputStatus").setProperty("editable", false);
+        },
+
+        onCancel: function(){
+            this.deactivateFields();
+            MessageToast.show("Edit mode off");            
+        },
+
+        checkInputField: function() {
+            const inputTitle = this.byId("inputTitle");
+            const inputCategory = this.byId("inputCategory");
+            const inputPriority = this.byId("inputPriority");
+            const inputStatus = this.byId("inputStatus");
+
+            
+            const ckeckInputTitle = inputTitle.getValue().trim();
+            const checkInputCategory = inputCategory.getSelectedKey();
+
+            // if (employeeName.length === 0) {
+            if (!ckeckInputTitle) {
+                
+                inputTitle.setValueState("Error");
+                inputTitle.setValueStateText("Field cannot be empty!");
+                inputTitle.focus();
+
+                //checkStatusObject.setText("Name required");
+                //checkStatusObject.setState("Error");
+                
+                return;
+            }
+
+            MessageToast.show("Valid data entry");
+            //employeeNameInput.setValueState("None");
+            
+            //checkStatusObject.setText("Details valid");
+            //checkStatusObject.setState("Success");
+
+            //MessageToast.show(`${employeeName} from ${selectedDepartment}`);
         },
 
         onRequestSelect: function (oEvent) {
